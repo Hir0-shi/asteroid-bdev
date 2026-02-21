@@ -8,12 +8,32 @@ def main():
     #print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # new clock object
+    new_clock = pygame.time.Clock()
+    dt = 0
+
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
         screen.fill("black")
+
+        # At the end of each iteration of the game loop, call the .tick()
+        # method on the clock object, and pass it 60. It will pause the game
+        # loop until 1/60th of a second has passed.
+
+        # The .tick() method also returns the amount of time that has passed
+        # since the last time it was called: the delta time. Divide the return
+        # value by 1000 (to convert from milliseconds to seconds) and save it
+        # into the dt variable we created earlier.
+        dt = new_clock.tick(60) / 1000
+
+        # print(f"dt: {dt}")
+
+
         pygame.display.flip()
 
 if __name__ == "__main__":
