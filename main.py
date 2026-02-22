@@ -1,6 +1,8 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+# add player because draw player
+from player import Player
 
 def main():
     #print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -13,6 +15,13 @@ def main():
     new_clock = pygame.time.Clock()
     dt = 0
 
+    # create player
+    # In your main function, instantiate a Player object. You can pass these
+    # values to the constructor to spawn it in the middle of the screen:
+    x = SCREEN_WIDTH / 2
+    y = SCREEN_HEIGHT / 2
+    player = Player(x, y)
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -20,6 +29,8 @@ def main():
                 return
 
         screen.fill("black")
+
+        player.draw(screen)
 
         # At the end of each iteration of the game loop, call the .tick()
         # method on the clock object, and pass it 60. It will pause the game
@@ -35,6 +46,7 @@ def main():
 
 
         pygame.display.flip()
+
 
 if __name__ == "__main__":
     main()
