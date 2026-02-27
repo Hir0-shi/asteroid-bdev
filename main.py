@@ -42,6 +42,8 @@ def main():
         # into the dt variable we created earlier.
         dt = new_clock.tick(60) / 1000
 
+        player.update(dt)
+
         # print(f"dt: {dt}")
 
 
