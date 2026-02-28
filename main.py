@@ -15,6 +15,14 @@ def main():
     new_clock = pygame.time.Clock()
     dt = 0
 
+    # Before the game loop starts, create two new empty groups in main.py
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # Add the Player class to the updatable and drawable groups before the
+    # player object instance is created.
+    Player.containers = (updatable, drawable)
+
     # create player
     # In your main function, instantiate a Player object. You can pass these
     # values to the constructor to spawn it in the middle of the screen:
@@ -30,7 +38,6 @@ def main():
 
         screen.fill("black")
 
-        player.draw(screen)
 
         # At the end of each iteration of the game loop, call the .tick()
         # method on the clock object, and pass it 60. It will pause the game
@@ -42,9 +49,16 @@ def main():
         # into the dt variable we created earlier.
         dt = new_clock.tick(60) / 1000
 
-        player.update(dt)
-
+        # player.draw(screen)dd
+        # player.update(dt)
         # print(f"dt: {dt}")
+
+        # Call the .update() method on the "updatable" group.
+        updatable.update(dt)
+
+        # Loop over all "drawables" and .draw() them individually.
+        for z in drawable:
+            z.draw(screen)
 
 
         pygame.display.flip()
