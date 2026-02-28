@@ -91,12 +91,20 @@ def main():
 
         # Add another collision check to the game loop. Loop over each
         # asteroid, and for each asteroid, loop over each shot.
+        # # for asteroid in asteroids:
+        # #     for shot in shots:
+        # #         if shot.collides_with(asteroid):
+        # #             log_event("asteroid_shot")
+        # #             shot.kill()
+        # #             asteroid.kill()
+
+        # In the game loop in main.py, replace asteroid.kill() with asteroid.split().
         for asteroid in asteroids:
             for shot in shots:
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()  # CHANGED: split instead of kill
 
 
         # Loop over all "drawables" and .draw() them individually.
