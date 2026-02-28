@@ -88,6 +88,17 @@ def main():
                 print("Game over!")
                 sys.exit()
 
+
+        # Add another collision check to the game loop. Loop over each
+        # asteroid, and for each asteroid, loop over each shot.
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
+
+
         # Loop over all "drawables" and .draw() them individually.
         for z in drawable:
             z.draw(screen)
