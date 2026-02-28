@@ -1,3 +1,4 @@
 game_state.jsonl
 .python-version
 __pycache__/*
+game_events.jsonl

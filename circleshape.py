@@ -20,3 +20,9 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt):
         # must override
         pass
+
+    def collides_with(self, other):
+        # https://www.pygame.org/docs/ref/math.html#pygame.math.Vector2.distance_to
+        # calculates the Euclidean distance to a given vector
+        distance = (self.position - other.position).length()
+        return distance <= (self.radius + other.radius)

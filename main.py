@@ -1,11 +1,12 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 # add player because draw player
 from player import Player
 # add asteroid modules
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+import sys
 
 def main():
     #print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -71,6 +72,14 @@ def main():
 
         # Call the .update() method on the "updatable" group.
         updatable.update(dt)
+
+        # After the "update" step in your game loop, iterate over all the
+        # objects in your asteroids group.
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
 
         # Loop over all "drawables" and .draw() them individually.
         for z in drawable:
