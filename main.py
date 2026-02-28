@@ -7,6 +7,8 @@ from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 import sys
+# shooting
+from shot import Shot
 
 def main():
     #print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -26,6 +28,9 @@ def main():
     # create a new empty pygame.sprite.Group for the asteroids.
     asteroids = pygame.sprite.Group()
 
+    # shot group
+    shots = pygame.sprite.Group()
+
     # Add the Player class to the updatable and drawable groups before the
     # player object instance is created.
     Player.containers = (updatable, drawable)
@@ -37,6 +42,8 @@ def main():
     # containers field to only the updatable group (it's not drawable, and it's
                                                     # not an asteroid itself)
     AsteroidField.containers = (updatable,)
+
+    Shot.containers = (shots, updatable, drawable)
 
 
     # create player
