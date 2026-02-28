@@ -3,6 +3,9 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 # add player because draw player
 from player import Player
+# add asteroid modules
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     #print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -19,9 +22,21 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
 
+    # create a new empty pygame.sprite.Group for the asteroids.
+    asteroids = pygame.sprite.Group()
+
     # Add the Player class to the updatable and drawable groups before the
     # player object instance is created.
     Player.containers = (updatable, drawable)
+
+    #
+    Asteroid.containers = (asteroids, updatable, drawable)
+
+    # In the main.py file, import the AsteroidField class and set its static
+    # containers field to only the updatable group (it's not drawable, and it's
+                                                    # not an asteroid itself)
+    AsteroidField.containers = (updatable,)
+
 
     # create player
     # In your main function, instantiate a Player object. You can pass these
@@ -29,6 +44,7 @@ def main():
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
     player = Player(x, y)
+    asteroid_field = AsteroidField()
 
     while True:
         log_state()
